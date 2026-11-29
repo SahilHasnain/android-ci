@@ -63,6 +63,10 @@ export async function runInitCommand(argv: string[]): Promise<void> {
     path.join(packageRoot, "scripts", "patch-android-release-signing.mjs"),
     path.join(scriptsDir, "patch-android-release-signing.mjs"),
   );
+  await fs.copyFile(
+    path.join(packageRoot, "scripts", "patch-android-application-id.mjs"),
+    path.join(scriptsDir, "patch-android-application-id.mjs"),
+  );
 
   if (enablePlayDeploy) {
     const fastlaneDir = path.join(target, "fastlane");

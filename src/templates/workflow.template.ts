@@ -194,6 +194,12 @@ jobs:
           CI: "1"
         run: npx expo prebuild --platform android --no-install
 
+      - name: Configure build-specific application ID
+        if: \${{ env.BUILD_TARGET == 'debug-apk' || env.BUILD_TARGET == 'preview' }}
+        env:
+          ANDROID_PROJECT_DIR: ${options.androidProjectPath}
+        run: node scripts/patch-android-application-id.mjs
+
       - name: Prepare production credentials
         if: \${{ env.BUILD_TARGET == 'production' }}
         env:

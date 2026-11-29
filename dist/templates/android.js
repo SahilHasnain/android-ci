@@ -29,6 +29,7 @@ The workflow generates ${options.androidProjectPath}/ with Expo prebuild on the 
 - Gemfile
 - fastlane/Fastfile
 - scripts/patch-android-release-signing.mjs
+- scripts/patch-android-application-id.mjs
 
 ## VersionCode increments
 
