@@ -37,8 +37,6 @@ export function workflowTemplate(options: WorkflowTemplateOptions): string {
   return `name: Android CI
 
 on:
-  push:
-    branches: [main]
   pull_request:
   workflow_dispatch:
     inputs:
